@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff9ec4, #ff5fa2);
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+.screen {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px;
+  animation: fadeScreen 0.8s ease;
+}
+.active { display: flex; }@keyframes fadeScreen { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+.glow { font-size: 95px; animation: glow 1.8s infinite alternate, float 3s ease-in-out infinite; }
+
+@keyframes glow { from { text-shadow: 0 0 10px white, 0 0 20px pink; } to { text-shadow: 0 0 40px white, 0 0 80px #ff69b4; } }
+
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+button { padding: 14px 22px; margin: 12px; border: none; border-radius: 30px; background: linear-gradient(45deg, #ff4081, #ff6fa5); color: white; font-size: 16px; cursor: pointer; transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.2); } button:hover { transform: scale(1.08); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+
+.progress { width: 90%; height: 22px; background: rgba(255,255,255,0.3); border-radius: 20px; overflow: hidden; backdrop-filter: blur(5px); }
+
+.bar { height: 100%; width: 0%; background: linear-gradient(to right, #ff69b4, #ff1493); box-shadow: 0 0 15px #ff69b4; transition: width 0.2s; }
+
+.flip-card { width: 90%; max-width: 320px; height: 55px; perspective: 1000px; margin: 10px 0; /* added spacing between buttons */ }
+
+.flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+
+.flip-card.flip .flip-inner { transform: rotateY(180deg); }
+
+.flip-front, .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 25px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+
+.flip-front { background: #ff6fa5; box-shadow: 0 0 10px #ff6fa5; }
+
+.flip-back { background: white; color: #ff4081; transform: rotateY(180deg); }
+
+.envelope { width: 190px; height: 120px; background: linear-gradient(45deg, #ff8fc4, #ff5fa2); border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; animation: bounce 1.5s infinite; box-shadow: 0 5px 20px rgba(0,0,0,0.3); }
+
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+.note { display: none; background: white; color: black; padding: 22px; border-radius: 15px; margin-top: 20px; animation: fadeInUp 1s ease; }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+.hand { font-family: 'Dancing Script', cursive; font-size: 28px; }
+
+</style>
+</head>
+<body><div id="screen1" class="screen active">
+  <div class="glow">🌸</div>
+  <h2 style="color:lightpink" class="hand">Hey beautiful</h2>
+  <p>Do You Know How Cute You Are ??</p>
+  <button id="startBtn" style="display:none">Open The Cuteness Measuring Machine</button>
+</div><div id="screen2" class="screen">
+  <h2 class="hand">Cuteness Measuring Machine</h2>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <p id="calc">Calculating cuteness.....</p>
+  <button id="readMore" style="display:none">Read More</button>
+</div><div id="screen3" class="screen">
+  <div class="glow">🌷</div>
+  <h2 class="hand">JUST FOR U</h2>
+  <p>Tap to Reveal</p>  <div class="flip-card" onclick="flip(this)"><div class="flip-inner"><div class="flip-front">❤️</div><div class="flip-back">YOU LOOK ADORABLE</div></div></div>
+  <div class="flip-card" onclick="flip(this)"><div class="flip-inner"><div class="flip-front">💛</div><div class="flip-back">YOU HAVE A SWEET HEART</div></div></div>
+  <div class="flip-card" onclick="flip(this)"><div class="flip-inner"><div class="flip-front">💙</div><div class="flip-back">YOU ARE SHARP MINDED</div></div></div>
+  <div class="flip-card" onclick="flip(this)"><div class="flip-inner"><div class="flip-front">💜</div><div class="flip-back">YOU ARE A SUPER WOMEN</div></div></div>
+  <div class="flip-card" onclick="flip(this)"><div class="flip-inner"><div class="flip-front">💖</div><div class="flip-back">YOU VERY POLITE</div></div></div><button onclick="goNote()">SEE MORE >></button>
+
+</div><div id="screen4" class="screen">
+  <h2 class="hand">A LITTLE NOTE FOR U</h2>
+  <div class="envelope" onclick="openNote()">TAP TO OPEN</div>
+  <div class="note" id="note">
+    <b>Happy Birthday<br>to my wonderful chachi.</b><br><br>
+    You've always been an important part of our family but also as a mentor and guide.<br><br>
+    I wish you a very happy birthday with all love & happiness in the world today and always!
+  </div>
+</div><script>
+setTimeout(()=>{
+  document.getElementById('startBtn').style.display='block';
+},3000);
+
+document.getElementById('startBtn').onclick = ()=>{
+  show('screen2');
+  let width=0;
+  let bar=document.getElementById('bar');
+  let calc=document.getElementById('calc');
+  let interval=setInterval(()=>{
+    width++;
+    bar.style.width=width+'%';
+    if(width>=100){
+      clearInterval(interval);
+      calc.innerText='⚠️WARNING : too cute too handle';
+      document.getElementById('readMore').style.display='block';
+    }
+  },20);
+};
+
+document.getElementById('readMore').onclick = ()=>{
+  show('screen3');
+};
+
+function flip(card){ card.classList.toggle('flip'); }
+function goNote(){ show('screen4'); }
+function openNote(){ document.getElementById('note').style.display='block'; }
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+</script></body>
+</html>
